@@ -1,0 +1,50 @@
+# Python / Build
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+.env/
+venv/
+ENV/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+.profile_default/
+
+# Logs / Temp
+logs/
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+
+# Model / Data Artifacts
+models/
+checkpoints/
+outputs/
+*.pt
+*.bin
+*.ckpt
+
+# Foundry Local (if it generates runtime folders)
+foundry_local_cache/
+foundry_downloads/
+
+# VSCode
+.vscode/
+
+# Coverage / Testing
+htmlcov/
+.coverage*
+
+# Dist / Packaging
+dist/
+build/
+*.egg-info/

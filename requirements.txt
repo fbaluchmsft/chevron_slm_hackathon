@@ -1,0 +1,10 @@
+# Core Microsoft Foundry Local SDK
+# Note: Replace 'foundry-local-sdk' with the actual package name from Microsoft
+foundry-local-sdk
+
+# Essential utilities
+requests>=2.31.0
+
+# Optional: Uncomment if you need direct model access
+torch>=2.0.0
+transformers>=4.30.0
