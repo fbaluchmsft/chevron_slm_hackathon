@@ -1,0 +1,49 @@
+{"instruction": "Summarize the benefits of strength training in 2 bullet points.", "response": "• Builds muscle and bone density\n• Boosts metabolism and functional strength"}
+{"instruction": "Give a SQL example that selects distinct user_id from a purchases table.", "response": "SELECT DISTINCT user_id FROM purchases;"}
+{"instruction": "Explain temperature vs top‑p in text generation in one paragraph.", "response": "Temperature scales randomness across the whole distribution, while top‑p limits choices to the smallest set of tokens whose cumulative probability exceeds p, encouraging coherent yet diverse outputs."}
+{"instruction": "Provide a polite email subject for declining a meeting.", "response": "Subject: Regretfully Unable to Attend Our Meeting"}
+{"instruction": "List three edge‑device constraints to consider for on‑device LLMs.", "response": "Limited memory, power/thermal budget, and intermittent connectivity."}
+{"instruction": "Convert 72°F to Celsius.", "response": "22.2°C"}
+{"instruction": "Write a JSON schema for an object with name (string) and age (integer).", "response": "{ \"type\": \"object\", \"properties\": { \"name\": {\"type\":\"string\"}, \"age\":{\"type\":\"integer\"} }, \"required\":[\"name\",\"age\"] }"}
+{"instruction": "Give a 1‑line Python that counts words in a string s.", "response": "len(s.split())"}
+{"instruction": "Explain A/B test power in one sentence.", "response": "Power is the probability your test detects a real effect when it exists, typically targeted at 80% or higher."}
+{"instruction": "Write a haiku about mountains.", "response": "Snow hides ancient stone\nWind carves paths for silent clouds\nPeaks breathe winter light."}
+{"instruction": "Suggest 3 product names for a grant‑writing assistant.", "response": "GrantFoundry; FundScribe; BeaconGrants"}
+{"instruction": "Give a single‑line bash command to find all .py files recursively.", "response": "find . -type f -name \"*.py\""}
+{"instruction": "State Bayes' rule compactly.", "response": "P(A|B)=P(B|A)P(A)/P(B)"}
+{"instruction": "What is the derivative of sin(x)?", "response": "cos(x)"}
+{"instruction": "Draft a 15‑word mission statement for a parenting app focused on emotional skills.", "response": "Empower families with practical guidance to build children’s emotional resilience, empathy, and confident communication."}
+{"instruction": "Explain cosine similarity in 1‑2 sentences.", "response": "Cosine similarity measures the angle between vectors; values near 1 indicate similar direction regardless of magnitude."}
+{"instruction": "Provide a short tagline for a cashback platform named Rebex.", "response": "Rebex — cash back, right away."}
+{"instruction": "Give a safe shell command to create and activate a Python venv.", "response": "python -m venv .venv && source .venv/bin/activate"}
+{"instruction": "One‑liner to sort a Python list nums descending.", "response": "sorted(nums, reverse=True)"}
+{"instruction": "Explain why L2 regularization helps generalization.", "response": "It penalizes large weights, encouraging simpler hypotheses that are less sensitive to noise."}
+{"instruction": "Give a minimal FastAPI app that says hello.", "response": "from fastapi import FastAPI\napp=FastAPI()\n@app.get(\"/\")\ndef read_root():\n    return {\"hello\":\"world\"}"}
+{"instruction": "Write a regex that matches a simple email.", "response": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"}
+{"instruction": "Give 3 checklist items for dataset quality.", "response": "Deduplicate records; validate labels; ensure representative coverage."}
+{"instruction": "Explain what LoRA changes in a transformer.", "response": "LoRA inserts low‑rank adapters into weight matrices so only small adapter parameters are learned while base weights stay frozen."}
+{"instruction": "Create a one‑sentence LinkedIn headline for an AI leader at Microsoft.", "response": "Principal Data Science Manager | Generative AI, Agents & Evaluation | Building real‑world impact at Microsoft"}
+{"instruction": "Name two pros and cons of int4 quantization.", "response": "Pros: smaller memory, faster inference; Cons: potential accuracy drop, limited hardware support."}
+{"instruction": "Provide a YAML snippet for an evaluation config with accuracy and latency thresholds.", "response": "metrics:\n  accuracy_min: 0.85\n  latency_ms_p95_max: 120"}
+{"instruction": "Give a short definition of Multiple Instance Learning.", "response": "MIL learns from labeled bags of instances where only the bag label is known, enabling weak supervision."}
+{"instruction": "Recommend a concise git commit message style.", "response": "Use imperative mood, 50‑char subject, blank line, 72‑char wrapped body."}
+{"instruction": "Explain what a DAG is in one line.", "response": "A Directed Acyclic Graph has edges with direction and no cycles."}
+{"instruction": "Provide a 2‑step morning routine for altitude acclimatization.", "response": "Hydrate 500–700ml on waking; ascend slowly and walk at conversation pace."}
+{"instruction": "Give a quick tip to reduce SQL query latency on large tables.", "response": "Add appropriate indexes on join/filter columns and avoid SELECT *."}
+{"instruction": "Write a 1‑sentence summary of Noise‑Contrastive Estimation.", "response": "NCE turns density estimation into classification by discriminating data from noise samples."}
+{"instruction": "Give an example of a simple prompt to extract key entities.", "response": "Extract PERSON and ORG from: \"Alice joined Contoso in 2024.\""}
+{"instruction": "Explain why input normalization helps training.", "response": "It standardizes feature scales, stabilizing gradients and accelerating convergence."}
+{"instruction": "Provide a compact Python snippet to set a random seed.", "response": "import random, numpy as np; import torch; random.seed(42); np.random.seed(42); torch.manual_seed(42)"}
+{"instruction": "Suggest a meeting title for a sprint review.", "response": "Sprint 42 Review: Metrics, Risks & Demos"}
+{"instruction": "Give a single sentence about graph RAG.", "response": "Graph RAG augments generation with structured relationships, enabling better multi‑hop retrieval and provenance."}
+{"instruction": "Offer 2 best practices for prompt templating.", "response": "Keep placeholders explicit and deterministic; include system role instructions."}
+{"instruction": "Explain variance vs bias in one sentence.", "response": "Bias is systematic error from overly simple models; variance is sensitivity to data fluctuations."}
+{"instruction": "Give a minimal Dockerfile for a Python app.", "response": "FROM python:3.11-slim\nWORKDIR /app\nCOPY . .\nRUN pip install -r requirements.txt\nCMD [\"python\",\"app.py\"]"}
+{"instruction": "Provide a short warning message for unsafe battery temperatures.", "response": "Warning: Device temperature high; throttling to protect battery health."}
+{"instruction": "Suggest two OKRs for an evaluation workstream.", "response": "Ship automated eval harness v1; Achieve ±5% error bounds on key metrics."}
+{"instruction": "Give a one‑liner to check GPU with PyTorch.", "response": "import torch; print(torch.cuda.is_available())"}
+{"instruction": "Explain top‑k sampling in one line.", "response": "Top‑k restricts choices to the k most probable tokens, increasing control over randomness."}
+{"instruction": "Create a short UX microcopy for a retry button.", "response": "Didn’t work—try again"}
+{"instruction": "Produce a tiny JSON for a user profile.", "response": "{\"id\":1,\"name\":\"Ayesha\",\"role\":\"admin\"}"}
+{"instruction": "Name two reasons models hallucinate.", "response": "Insufficient grounding and over‑generalization from patterns beyond training distribution."}
+{"instruction": "Give a short list of evaluation split ratios.", "response": "Train/Val/Test: 80/10/10 or 70/15/15"}
