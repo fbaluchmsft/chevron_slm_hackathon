@@ -1,112 +1,85 @@
-# Microsoft Foundry Local SLM Runner
+# SLM Edge Hackathon – ONNX Runtime
 
-Minimal single-file utility (`main.py`) to interact with Small Language Models through the Microsoft Foundry Local SDK + OpenAI-compatible client.
+This project was created as part of a **hackathon** to explore the feasibility of running **Small Language Models (SLMs) on the edge** using **ONNX Runtime**.  
+The workflow demonstrates fine-tuning, merging adapters, converting to ONNX, validating the model, and finally wrapping the SLM in an agent.
 
-## ✅ Features
-- List catalog models (`--list-catalog`)
-- List currently loaded models (`--list-loaded`)
-- Run a single prompt (`--prompt ...`)
-- Interactive chat mode (default or `--interactive`)
-- Adjustable generation params: `--max-tokens`, `--temperature`, `--top-p`
-- Config file overrides (`config.json`)
+---
 
-## 📦 Prerequisites
-- Python 3.8+
-- Foundry Local SDK installed and accessible as `foundry_local`
-- A model alias available in Foundry Local (default: `phi-3.5-mini`)
+## Project Workflow
 
-## 🚀 Install
+1. **Fine-tune the base model**  
+   - Use [`fine_tune_slm_demo.py`](src/fine_tune_slm_demo.py) to fine-tune a base model pulled via the Hugging Face CLI.  
+   - Relies on `datasets`, `peft`, and `accelerate` for parameter-efficient fine-tuning.
+
+2. **Merge base and LoRA adapter**  
+   - After fine-tuning, run [`prep_and_convert_slm.py`](src/prep_and_convert_slm.py) to merge the base model with its LoRA adapter into a single model directory.
+
+3. **Convert to ONNX**  
+   - Use the shell script [`onnx_conversion.sh`](scripts/onnx_conversion.sh) to export the merged model into **ONNX format**.  
+   - Internally, this leverages [`onnx_conversion.py`](src/onnx_conversion.py).
+
+4. **Validate ONNX model**  
+   - Run [`onnx_load_validation.py`](src/onnx_load_validation.py) to ensure the newly converted ONNX model can be loaded and used for inference.
+
+5. **Run an SLM agent on the edge**  
+   - Wrap the ONNX model into an agent with [`slm_qa_agent.py`](src/slm_qa_agent.py).  
+   - This script provides a simple QA-style agent interface, enabling you to interact with the SLM running locally.
+
+6. **Optional: Foundry Local Client test**  
+   - [`foundry_local_client.py`](src/foundry_local_client.py) contains a test of the Microsoft Foundry Local SDK integration. This is not the primary flow but can be used for local experiments.
+
+---
+
+## Repository Structure
+
+```
+├── README.md
+├── requirements.txt
+├── scripts
+│   └── onnx_conversion.sh
+└── src
+    ├── fine_tune_slm_demo.py
+    ├── foundry_local_client.py
+    ├── onnx_conversion.py
+    ├── onnx_load_validation.py
+    ├── prep_and_convert_slm.py
+    └── slm_qa_agent.py
+```
+
+---
+
+## Requirements
+
+Key dependencies are listed in [`requirements.txt`](requirements.txt):
+
+- **Model + Training:** `torch`, `transformers`, `datasets`, `peft`, `accelerate`
+- **ONNX Runtime:** `onnx`, `onnxruntime`, `optimum[onnxruntime]`, `onnx-simplifier`, `onnxruntime-tools`, `onnxscript`
+- **Foundry SDK:** `foundry-local-sdk`
+- **Other utilities:** `requests`, `timm`
+
+Install them with:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## 🏁 Quick Start
-Interactive chat (default):
-```bash
-python main.py
-```
-
-Single prompt:
-```bash
-python main.py --prompt "Explain the purpose of embeddings"
-```
-
-List catalog models:
-```bash
-python main.py --list-catalog
-```
-
-List loaded models:
-```bash
-python main.py --list-loaded
-```
-
-Specify model + params:
-```bash
-python main.py --model phi-3.5-mini --prompt "Summarize transformers" --max-tokens 200 --temperature 0.6
-```
-
-Verbose (debug logging):
-```bash
-python main.py -v --prompt "Health of the system?"
-```
-
-## 🧩 Interactive Commands
-When in interactive mode you can type:
-- `catalog` – list catalog models
-- `loaded` – list currently loaded models
-- `clear` – clear conversation history
-- `quit` / `exit` / `q` – exit
-
-## ⚙️ Configuration (`config.json`)
-Optional file; CLI args override it.
-Example:
-```json
-{
-  "default_model": "phi-3.5-mini",
-  "generation_params": {
-    "max_tokens": 800,
-    "temperature": 0.7,
-    "top_p": 0.9
-  }
-}
-```
-
-## 📋 CLI Reference
-```
---model            Model alias to use (default: phi-3.5-mini)
---prompt           Single prompt text
---interactive, -i  Interactive chat mode
---list-catalog     List catalog models (not necessarily loaded)
---list-loaded      List currently loaded models
---config           Path to config file (default: config.json)
---max-tokens       Max tokens to generate (default: 1000)
---temperature      Sampling temperature (default: 0.7)
---top-p            Top-p nucleus sampling (default: 0.9)
---verbose, -v      Enable debug logging
-```
-
-## 🗂 Project Layout
-```
-chevron_slm_hackathon/
-├── main.py
-├── config.json        # Optional
-├── requirements.txt
-└── README.md
-```
-
-## 🔍 How It Works
-`FoundryLocalClient` wraps `FoundryLocalManager`, obtains the local endpoint, and uses the OpenAI SDK for chat completions. Model alias provided at startup determines which model to reference.
-
-## 🆘 Troubleshooting
-| Issue | Tips |
-|-------|------|
-| ImportError: foundry_local | Verify SDK installation in your active venv |
-| No models listed | Ensure Foundry Local service is running and catalog accessible |
-| Empty responses | Lower temperature, increase max tokens, check logs with `-v` |
-
-## 📄 License
-Internal / Demo use. Add license text if distributing.
-
 ---
-Happy building 🚀
+
+## Example Usage
+
+```bash
+# 1. Fine-tune model
+python src/fine_tune_slm_demo.py --model meta-llama/Llama-3.2-1B --dataset my_dataset
+
+# 2. Merge base and adapter
+python src/prep_and_convert_slm.py --base ./base_model --adapter ./lora_adapter --output ./merged_model
+
+# 3. Convert to ONNX
+bash scripts/onnx_conversion.sh ./merged_model ./onnx_model
+
+# 4. Validate ONNX model
+python src/onnx_load_validation.py --model ./onnx_model
+
+# 5. Run SLM QA agent
+python src/slm_qa_agent.py --model ./onnx_model
+```
